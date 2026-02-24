@@ -32,7 +32,11 @@ const PII_BAN_KEYS = [
 /* =========================
  * WebApp
  * ========================= */
-function doGet() {
+function doGet(e) {
+  if (typeof v1_isApiRequest_ === "function" && v1_isApiRequest_(e)) {
+    return v1_handleHttpGet_(e);
+  }
+
   const t = HtmlService.createTemplateFromFile("Index");
   t.appName = "🎾 제주 동호인 랭킹";
   return t.evaluate().setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
@@ -855,6 +859,5 @@ function isDeleted_(v) {
   const x = String(v || "").trim().replace(/\s+/g,"");
   return x === "삭제" || x.toLowerCase() === "delete";
 }
-
 
 
